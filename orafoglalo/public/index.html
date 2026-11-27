@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edzőtermi órafoglaló</title>
+  <link rel="stylesheet" href="/vendor/flatpickr/flatpickr.min.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/flatpickr/flatpickr.min.js" defer></script>
+  <script src="/vendor/flatpickr/l10n/hu.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Edzőtermi órafoglaló</div>
+      <div id="user-box" class="user-box" hidden>
+        <span id="welcome" class="user-email"></span>
+        <span id="role-badge" class="badge"></span>
+        <button id="logout-button" type="button" class="btn btn-secondary btn-small">Kijelentkezés</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="login-view" class="card login-card" hidden>
+      <h1>Bejelentkezés</h1>
+      <form id="login-form" class="form">
+        <label class="field">
+          <span>E-mail</span>
+          <input id="email" type="email" required autocomplete="username">
+        </label>
+        <label class="field">
+          <span>Jelszó</span>
+          <input id="password" type="password" required autocomplete="current-password">
+        </label>
+        <button type="submit" class="btn btn-primary">Belépés</button>
+      </form>
+      <p id="login-error" class="message" role="alert"></p>
+    </section>
+
+    <section id="app-view" hidden>
+      <section id="admin-panel" class="card" hidden>
+        <h2>Új óra meghirdetése</h2>
+        <form id="session-form" class="form form-grid">
+          <label class="field field-wide">
+            <span>Cím</span>
+            <input id="title" type="text" maxlength="100" required>
+          </label>
+          <label class="field">
+            <span>Terem</span>
+            <select id="room" required></select>
+          </label>
+          <label class="field">
+            <span>Férőhelyek száma (1–50)</span>
+            <input id="capacity" type="number" min="1" max="50" required>
+          </label>
+          <div class="field">
+            <span>Kezdés</span>
+            <div class="datetime">
+              <input id="starts-date" type="text" inputmode="numeric"
+                     placeholder="ÉÉÉÉ.HH.NN." maxlength="12" autocomplete="off"
+                     aria-label="Kezdés dátuma" required>
+              <input id="starts-time" type="text" inputmode="numeric"
+                     placeholder="ÓÓ:PP" maxlength="5" autocomplete="off"
+                     aria-label="Kezdés ideje" required>
+            </div>
+          </div>
+          <div class="field">
+            <span>Befejezés</span>
+            <div class="datetime">
+              <input id="ends-date" type="text" inputmode="numeric"
+                     placeholder="ÉÉÉÉ.HH.NN." maxlength="12" autocomplete="off"
+                     aria-label="Befejezés dátuma" required>
+              <input id="ends-time" type="text" inputmode="numeric"
+                     placeholder="ÓÓ:PP" maxlength="5" autocomplete="off"
+                     aria-label="Befejezés ideje" required>
+            </div>
+          </div>
+          <div class="field-wide form-actions">
+            <button type="submit" class="btn btn-primary">Óra meghirdetése</button>
+          </div>
+        </form>
+        <p id="session-message" class="message" role="alert"></p>
+      </section>
+
+      <section class="card">
+        <h2>Közelgő órák</h2>
+        <p id="booking-message" class="message" role="alert"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Óra</th>
+                <th>Terem</th>
+                <th>Időpont</th>
+                <th>Foglaltság</th>
+                <th>Várólista</th>
+                <th>Művelet</th>
+              </tr>
+            </thead>
+            <tbody id="sessions-body"></tbody>
+          </table>
+        </div>
+        <p id="sessions-empty" class="empty" hidden>Jelenleg nincs meghirdetett óra.</p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
